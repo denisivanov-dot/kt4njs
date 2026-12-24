@@ -1,0 +1,36 @@
+{
+  "name": "kt04",
+  "version": "1.0.0",
+  "description": "REST API блог-платформы",
+  "private": true,
+  "main": "src/app.js",
+  "scripts": {
+    "postinstall": "node scripts/setup.js && prisma generate",
+    "prestart": "node scripts/setup.js && prisma migrate deploy",
+    "start": "node src/server.js",
+    "test": "jest --runInBand",
+    "admin": "node scripts/admin.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "16.6.1",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.0.0",
+    "joi": "^18.3.2",
+    "jsonwebtoken": "^9.0.2",
+    "prisma": "^6.19.0"
+  },
+  "devDependencies": {
+    "jest": "^30.0.0",
+    "supertest": "^7.1.0"
+  },
+  "overrides": {
+    "effect": "^3.22.1",
+    "deepmerge-ts": "^8.0.0",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
+  }
+}
